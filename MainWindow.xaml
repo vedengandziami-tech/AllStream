@@ -1,0 +1,251 @@
+﻿<Window x:Class="AllStream.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AllStream - Connexion &amp; Inscription"
+        Height="620"
+        Width="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#0D0D0D">
+
+    <!-- Définition des styles personnalisés pour moderniser l'interface -->
+    <Window.Resources>
+        <!-- Style des champs de texte (TextBox) -->
+        <Style x:Key="ModernTextBox"
+                TargetType="TextBox">
+            <Setter Property="Background"
+                    Value="#262626"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+            <Setter Property="BorderBrush"
+                    Value="#404040"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+            <Setter Property="Padding"
+                    Value="10,8"/>
+            <Setter Property="Height"
+                    Value="38"/>
+            <Setter Property="CaretBrush"
+                    Value="#E50914"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused"
+                                    Value="True">
+                                <Setter TargetName="border"
+                                        Property="BorderBrush"
+                                        Value="#E50914"/>
+                                <Setter TargetName="border"
+                                        Property="BorderThickness"
+                                        Value="1.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style du champ Mot de passe (PasswordBox) -->
+        <Style x:Key="ModernPasswordBox"
+                TargetType="PasswordBox">
+            <Setter Property="Background"
+                    Value="#262626"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+            <Setter Property="BorderBrush"
+                    Value="#404040"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+            <Setter Property="Padding"
+                    Value="10,8"/>
+            <Setter Property="Height"
+                    Value="38"/>
+            <Setter Property="CaretBrush"
+                    Value="#E50914"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused"
+                                    Value="True">
+                                <Setter TargetName="border"
+                                        Property="BorderBrush"
+                                        Value="#E50914"/>
+                                <Setter TargetName="border"
+                                        Property="BorderThickness"
+                                        Value="1.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style du bouton principal rouge -->
+        <Style x:Key="PrimaryButton"
+                TargetType="Button">
+            <Setter Property="Background"
+                    Value="#E50914"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+            <Setter Property="FontSize"
+                    Value="15"/>
+            <Setter Property="FontWeight"
+                    Value="Bold"/>
+            <Setter Property="Height"
+                    Value="42"/>
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                    Value="True">
+                                <Setter TargetName="border"
+                                        Property="Background"
+                                        Value="#B20710"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Carte centrale du formulaire -->
+        <Border Background="#181818"
+                CornerRadius="12"
+                Padding="35,25"
+                Margin="30,20"
+                VerticalAlignment="Center"
+                BorderBrush="#2A2A2A"
+                BorderThickness="1">
+            <StackPanel>
+                <!-- Logo / Titre de la plateforme -->
+                <TextBlock Text="ALLSTREAM"
+                           FontSize="32"
+                           FontWeight="Black"
+                           Foreground="#E50914"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,5"/>
+
+                <TextBlock x:Name="SousTitreFormulaire"
+                           Text="Connectez-vous à votre compte"
+                           FontSize="14"
+                           Foreground="#B3B3B3"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- SECTION INSCRIPTION UNIQUEMENT (Nom + Préférence) -->
+                <StackPanel x:Name="PanelInscription"
+                        Visibility="Collapsed">
+                    <TextBlock Text="Nom complet"
+                               Foreground="#E0E0E0"
+                               FontSize="13"
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtNom"
+                             Style="{StaticResource ModernTextBox}"
+                             Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Votre préférence principale"
+                               Foreground="#E0E0E0"
+                               FontSize="13"
+                               Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbPreference"
+                              Height="38"
+                              FontSize="14"
+                              Padding="10,8"
+                              Margin="0,0,0,12"
+                              SelectedIndex="0">
+                        <ComboBoxItem Content="-- Choisir une catégorie --"
+                                IsEnabled="False"/>
+                        <ComboBoxItem Content="Animé"/>
+                        <ComboBoxItem Content="Film"/>
+                        <ComboBoxItem Content="Série"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- CHAMP EMAIL (Commun) -->
+                <TextBlock Text="Adresse Email"
+                           Foreground="#E0E0E0"
+                           FontSize="13"
+                           Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtEmail"
+                         Style="{StaticResource ModernTextBox}"
+                         Margin="0,0,0,12"/>
+
+                <!-- CHAMP MOT DE PASSE (Commun) -->
+                <TextBlock Text="Mot de passe"
+                           Foreground="#E0E0E0"
+                           FontSize="13"
+                           Margin="0,0,0,5"/>
+                <PasswordBox x:Name="TxtMotDePasse"
+                             Style="{StaticResource ModernPasswordBox}"
+                             Margin="0,0,0,12"/>
+
+                <!-- MESSAGE D'ERREUR OU DE SUCCÈS -->
+                <TextBlock x:Name="LblMessage"
+                           Text=""
+                           Foreground="#FF4D4D"
+                           FontSize="12.5"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,12"
+                           MinHeight="18"/>
+
+                <!-- BOUTON D'ACTION PRINCIPAL -->
+                <Button x:Name="BtnAction"
+                        Content="Se connecter"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnAction_Click"
+                        Margin="0,0,0,15"/>
+
+                <!-- LIEN POUR BASCULER ENTRE CONNEXION ET INSCRIPTION -->
+                <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+                    <TextBlock x:Name="LblQuestionCompte"
+                               Text="Nouveau sur AllStream ? "
+                               Foreground="#999999"
+                               FontSize="13"/>
+                    <TextBlock x:Name="BtnBasculerMode"
+                               Text="Créer un compte"
+                               Foreground="White"
+                               FontWeight="Bold"
+                               FontSize="13"
+                               Cursor="Hand"
+                               TextDecorations="Underline"
+                               MouseLeftButtonUp="BtnBasculerMode_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
